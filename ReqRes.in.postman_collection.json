@@ -1,0 +1,451 @@
+{
+  "info": {
+    "_postman_id": "13686cbf-6e1b-4f51-b879-c20889fc2319",
+    "name": "ReqRes.in",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52314600",
+    "_collection_link": "https://go.postman.co/collection/52314600-13686cbf-6e1b-4f51-b879-c20889fc2319?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "List users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Parse response JSON\r",
+              "const jsonData = pm.response.json();\r",
+              "\r",
+              "// Basic status check\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "// Validate pagination fields\r",
+              "pm.test(\"List user response check\", function () {\r",
+              "    pm.expect(jsonData).to.have.property(\"page\");\r",
+              "    pm.expect(jsonData).to.have.property(\"per_page\");\r",
+              "    pm.expect(jsonData).to.have.property(\"data\");\r",
+              "\r",
+              "    pm.expect(jsonData.page).to.eql(1);\r",
+              "    pm.expect(jsonData.per_page).to.eql(6);\r",
+              "    pm.expect(jsonData.data).to.be.an(\"array\").that.is.not.empty;\r",
+              "});\r",
+              "\r",
+              "// Check that at least one user has first_name = Janet\r",
+              "pm.test(\"At least one user has first_name 'Janet'\", function () {\r",
+              "    const dataArray = jsonData.data;\r",
+              "    let janetExists = false;\r",
+              "\r",
+              "    for (let i = 0; i < dataArray.length; i++) {\r",
+              "        if (dataArray[i].first_name === \"Janet\") {\r",
+              "            janetExists = true;\r",
+              "            break;\r",
+              "        }\r",
+              "    }\r",
+              "\r",
+              "    pm.expect(janetExists, \"Janet should exist in users list\").to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://reqres.in/api/users",
+          "protocol": "http",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Single user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Generate a random integer between 1 and 12 (inclusive)\r",
+              "const min = 1;\r",
+              "const max = 12;\r",
+              "const randomId = Math.floor(Math.random() * (max - min + 1)) + min;\r",
+              "\r",
+              "// Save to environment as \"userId\" (or any name you prefer)\r",
+              "pm.environment.set(\"userId\", randomId);\r",
+              "\r",
+              "// Optional: test so you can see it in the Test Results\r",
+              "pm.test(\"Random userId generated between 1 and 12\", function () {\r",
+              "    pm.expect(randomId).to.be.within(min, max);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://reqres.in/api/users/{{userId}}",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List resources",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/api/unknown",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "unknown"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generic resource",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/api/products",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 4,\r\n  \"token\": \"QpwL5tke4Pnpja7X4\",\r\n  \"_meta\": {\r\n    \"powered_by\": \"ReqRes\",\r\n    \"docs_url\": \"https://app.reqres.in/documentation\",\r\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\r\n    \"example_url\": \"https://app.reqres.in/examples/notes-app\",\r\n    \"variant\": \"v1_a\",\r\n    \"message\": \"Classic ReqRes still works. Projects add persistence, auth, and logs.\",\r\n    \"cta\": {\r\n      \"label\": \"See example app\",\r\n      \"url\": \"https://app.reqres.in/examples/notes-app\"\r\n    },\r\n    \"context\": \"legacy_success\"\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/register",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 4,\r\n  \"token\": \"QpwL5tke4Pnpja7X4\",\r\n  \"_meta\": {\r\n    \"powered_by\": \"ReqRes\",\r\n    \"docs_url\": \"https://app.reqres.in/documentation\",\r\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\r\n    \"example_url\": \"https://app.reqres.in/examples/notes-app\",\r\n    \"variant\": \"v1_a\",\r\n    \"message\": \"Classic ReqRes still works. Projects add persistence, auth, and logs.\",\r\n    \"cta\": {\r\n      \"label\": \"See example app\",\r\n      \"url\": \"https://app.reqres.in/examples/notes-app\"\r\n    },\r\n    \"context\": \"legacy_success\"\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/login",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_URL}}/api/users/2",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {\r",
+              "    pm.response.to.have.status(204);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "reqres_f8ddefdcc81e41f98aae43c404042cb2",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{Base_URL}}/api/users/2",
+          "host": [
+            "{{Base_URL}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "2"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.test(\"Response time is less than 3 second\", function () {\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(3000);\r",
+          "});"
+        ]
+      }
+    }
+  ]
+}
